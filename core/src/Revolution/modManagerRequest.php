@@ -73,13 +73,6 @@ class modManagerRequest extends modRequest
 
         $theme = $this->modx->getOption('manager_theme', null, 'default');
 
-        $tplDirs = print_r($this->modx->smarty->getTemplateDir(), true);
-        $msg = <<<DEBUG
-            modManagerRequest initialize ...
-            tplDirs: {$tplDirs}
-        DEBUG;
-        $this->modx->log(modX::LOG_LEVEL_ERROR, "\r\n" . $msg);
-
         /* load context-specific cache dir */
         $this->modx->smarty->setCachePath($this->modx->context->get('key') . '/smarty/' . $theme . '/');
 
