@@ -159,6 +159,8 @@ abstract class modManagerController
 
         $this->theme = $this->modx->getOption('manager_theme', null, 'default', true);
 
+        $this->modx->config['manager_ui_logo'] = $this->getManagerThemeImageUrl('images/modx-icon-color.svg');
+
         $this->prepareLanguage();
         $this->setPlaceholder('_ctx', $this->modx->context->get('key'));
         $this->loadControllersPath();
@@ -319,6 +321,22 @@ abstract class modManagerController
         $this->modx->smarty->setTemplatePath($templatePath);
 
         return $this->modx->smarty->fetch($tpl);
+    }
+
+    /**
+     * Constructs the URL for a Manager UI image. Falls back to a corresponding image from the default theme
+     * when a custom theme is selected but the specified image does not exist in that theme.
+     * @param string $image The path of the image relative to the theme folder
+     * @return string
+     */
+    public function getManagerThemeImageUrl(string $image): string
+    {
+        $managerPath = $this->modx->getOption('manager_path');
+        $imageSourceTheme = $this->theme !== 'default' && file_exists($managerPath . 'templates/' . $this->theme . '/' . $image)
+            ? $this->theme
+            : 'default'
+        ;
+        return $this->modx->getOption('manager_url') . 'templates/' . $imageSourceTheme . '/' . $image;
     }
 
     /**

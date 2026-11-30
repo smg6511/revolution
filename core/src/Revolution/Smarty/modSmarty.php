@@ -51,6 +51,9 @@ class modSmarty extends Smarty
      */
     public $_derived;
 
+    public $managerTheme;
+    public $managerTemplateDirectories;
+
     /**
      * @param modX  $modx   A reference to the modX object
      * @param array $params An array of configuration parameters
@@ -59,9 +62,9 @@ class modSmarty extends Smarty
     {
         parent:: __construct();
         $this->modx = &$modx;
+        $this->managerTheme = $this->modx->getOption('manager_theme', null, 'default', true);
 
         /* set up configuration variables for Smarty. */
-        $this->template_dir = $modx->getOption('manager_path') . 'templates/';
         $this->compile_dir = $modx->getOption(xPDO::OPT_CACHE_PATH) . 'mgr/smarty/';
         $this->config_dir = $modx->getOption('core_path') . 'model/smarty/configs';
         $this->plugins_dir = [
@@ -78,6 +81,7 @@ class modSmarty extends Smarty
             $this->modx->getCacheManager();
             $this->modx->cacheManager->writeTree($this->compile_dir);
         }
+        $this->addCoreThemeDirectories();
 
         $this->muteUndefinedOrNullWarnings();
         $this->assign('app_name', 'MODX');
@@ -102,6 +106,20 @@ class modSmarty extends Smarty
             $this->modx->cacheManager->writeTree($path);
         }
         $this->compile_dir = $path;
+    }
+
+    public function addCoreThemeDirectories(): void
+    {
+        $paths = [];
+        $managerPath = $this->modx->getOption('manager_path', null, MODX_MANAGER_PATH);
+        if ($this->managerTheme !== 'default' && file_exists($managerPath . 'templates/' . $this->managerTheme . '/')) {
+            $paths[] = $managerPath . 'templates/' . $this->managerTheme . '/';
+        }
+        $paths[] = $managerPath . 'templates/default/';
+        $paths[] = $managerPath . 'templates/';
+
+        $this->managerTemplateDirectories = $paths;
+        $this->setTemplateDir($this->managerTemplateDirectories);
     }
 
     /**

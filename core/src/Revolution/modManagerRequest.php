@@ -71,15 +71,15 @@ class modManagerRequest extends modRequest
     {
         $this->sanitizeRequest();
 
-        /* load smarty template engine */
         $theme = $this->modx->getOption('manager_theme', null, 'default');
-        $templatePath = $this->modx->getOption('manager_path') . 'templates/' . $theme . '/';
-        if (!file_exists($templatePath)) { /* fallback to default */
-            $templatePath = $this->modx->getOption('manager_path') . 'templates/default/';
-        }
-        $this->modx->getService('smarty', modSmarty::class, '', [
-            'template_dir' => $templatePath,
-        ]);
+
+        $tplDirs = print_r($this->modx->smarty->getTemplateDir(), true);
+        $msg = <<<DEBUG
+            modManagerRequest initialize ...
+            tplDirs: {$tplDirs}
+        DEBUG;
+        $this->modx->log(modX::LOG_LEVEL_ERROR, "\r\n" . $msg);
+
         /* load context-specific cache dir */
         $this->modx->smarty->setCachePath($this->modx->context->get('key') . '/smarty/' . $theme . '/');
 

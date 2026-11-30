@@ -615,6 +615,11 @@ class modX extends xPDO {
 
             $this->services->add(modManagerDateFormatter::class, fn() => new modManagerDateFormatter($this));
 
+            if ($contextKey === 'mgr') {
+                $this->services->add('smarty', new modSmarty($this));
+                $this->smarty = $this->services->get('smarty');
+            }
+
             if (!$this->getOption(xPDO::OPT_SETUP)) {
                 $this->invokeEvent(
                     'OnMODXInit',
