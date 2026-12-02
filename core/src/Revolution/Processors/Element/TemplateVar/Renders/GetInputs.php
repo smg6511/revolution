@@ -36,13 +36,6 @@ class GetInputs extends Processor
         return ['tv_widget','tv_input_types'];
     }
 
-    public function initialize()
-    {
-        /* simulate controller to allow controller methods in TV Input Properties controllers */
-        $this->modx->getService('smarty', 'MODX\Revolution\Smarty\modSmarty', '');
-        return true;
-    }
-
     public function process()
     {
         $context = $this->getProperty('context', $this->modx->context->get('key'));

@@ -11,7 +11,6 @@
 use MODX\Revolution\modDashboardWidgetInterface;
 use MODX\Revolution\Processors\ProcessorResponse;
 use MODX\Revolution\Processors\Security\User\GetOnline;
-use MODX\Revolution\Smarty\modSmarty;
 
 /**
  * @package modx
@@ -36,11 +35,10 @@ class modDashboardWidgetWhoIsOnline extends modDashboardWidgetInterface
                 $data = json_decode($data, true);
             }
         }
-        $this->modx->getService('smarty', modSmarty::class);
         $this->modx->smarty->assign('data', $data);
         $this->modx->smarty->assign('can_view_logs', $this->modx->hasPermission('logs'));
 
-        return $this->controller->fetchTemplate('dashboard/onlineusers.tpl');
+        return $this->modx->smarty->fetch('dashboard/onlineusers.tpl');
     }
 }
 
