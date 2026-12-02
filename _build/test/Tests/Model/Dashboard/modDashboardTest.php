@@ -15,6 +15,8 @@ namespace MODX\Revolution\Tests\Model\Dashboard;
 use MODX\Revolution\modDashboard;
 use MODX\Revolution\modManagerController;
 use MODX\Revolution\MODxTestCase;
+use MODX\Revolution\MODxTestHarness;
+use MODX\Revolution\modX;
 use xPDO\xPDOException;
 
 /**
@@ -35,7 +37,11 @@ class modDashboardTest extends MODxTestCase {
      * @throws xPDOException
      */
     public function setUpFixtures() {
-        parent::setUpFixtures();
+        $this->modx = MODxTestHarness::getFixture(modX::class, 'modx', true, [], 'mgr');
+        if ($this->modx->request) {
+            $this->modx->request->loadErrorHandler();
+            $this->modx->error->reset();
+        }
         require_once MODX_MANAGER_PATH.'controllers/default/welcome.class.php';
     }
 

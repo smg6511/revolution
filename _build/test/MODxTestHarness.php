@@ -42,11 +42,13 @@ class MODxTestHarness {
      * @param boolean $new
      * @param array   $options An array of configuration options for the fixture. For modX fixtures,
      *                         'initialize' may provide options to pass to modX::initialize().
+     * @param string  $initContext The context to initialize for modX instances. By default the
+     * initialized context will be 'web', as specified in the properties include.
      *
      * @return object|null An instance of the specified fixture class or null on failure.
      * @throws xPDOException
      */
-    public static function &getFixture($class, $name, $new = false, array $options = []) {
+    public static function &getFixture($class, $name, $new = false, array $options = [], string $initContext = '') {
         if (!$new && array_key_exists($name, self::$fixtures) && self::$fixtures[$name] instanceof $class) {
             $fixture =& self::$fixtures[$name];
         } else {
@@ -82,7 +84,7 @@ class MODxTestHarness {
                             $fixture->setDebug(self::$properties['debug']);
                         }
 
-                        $fixture->initialize(self::$properties['context'], $options['initialize'] ?? null);
+                        $fixture->initialize($initContext ?: self::$properties['context'], $options['initialize'] ?? null);
 
                         $fixture->user = $fixture->newObject(modUser::class);
                         $fixture->user->set('id',$fixture->getOption('modx.test.user.id', null, 1));
