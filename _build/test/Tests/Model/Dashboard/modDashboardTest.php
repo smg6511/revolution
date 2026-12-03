@@ -37,12 +37,25 @@ class modDashboardTest extends MODxTestCase {
      * @throws xPDOException
      */
     public function setUpFixtures() {
-        $this->modx = MODxTestHarness::getFixture(modX::class, 'modx', true, [], 'mgr');
-        if ($this->modx->request) {
-            $this->modx->request->loadErrorHandler();
-            $this->modx->error->reset();
-        }
+        // $this->modx = MODxTestHarness::getFixture(modX::class, 'modx', true, [], 'mgr');
+        // if ($this->modx->request) {
+        //     $this->modx->request->loadErrorHandler();
+        //     $this->modx->error->reset();
+        // }
+        parent::setUpFixtures();
+        $this->modx->switchContext('mgr', true);
         require_once MODX_MANAGER_PATH.'controllers/default/welcome.class.php';
+    }
+
+    /**
+     * Tear down fixtures after each test.
+     *
+     * @after
+     */
+    public function tearDownFixtures()
+    {
+        $this->modx->switchContext('web', true);
+        parent::tearDownFixtures();
     }
 
     /**
